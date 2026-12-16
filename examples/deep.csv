@@ -1,0 +1,11 @@
+path,type,data
+/docs,dir,
+/docs/first year,dir,
+/docs/first year/lab,dir,
+/docs/first year/lab/result.txt,file,T0sK
+/docs/first year/lab/empty,dir,
+/docs/first year/plan.txt,file,UGxhbg==
+/docs/index.txt,file,SW5kZXg=
+/readme.txt,file,VUZTOA==
+/tmp,dir,
+/.hidden,file,AA==

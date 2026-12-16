@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .session import run_script
 from .shell import Shell
+from .vfs import VFS
 
 
 def arguments():
@@ -38,7 +39,7 @@ def main():
             f"Пакетный режим: {args.batch}")
     print(info, flush=True)
     try:
-        shell = Shell()
+        shell = Shell(VFS.load(args.vfs))
         lines = []
         if args.script:
             lines = args.script.read_text(encoding="utf-8-sig").splitlines()

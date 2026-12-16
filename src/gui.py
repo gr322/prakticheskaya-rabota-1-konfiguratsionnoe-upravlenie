@@ -39,7 +39,7 @@ class Terminal:
         self.entry.focus_set()
 
     def prefix(self):
-        path = self.shell.cwd
+        path = str(self.shell.cwd)
         if len(path) > MAX_PATH:
             path = "…" + path[-TAIL:]
         return f"{path} $ "

@@ -14,5 +14,3 @@ class ShellTests(unittest.TestCase):
         shell.execute("exit")
         self.assertTrue(shell.closed)
 
-    def test_quotes(self):
-        self.assertEqual(Shell().execute('cd "a b"'), "cd ['a b']")

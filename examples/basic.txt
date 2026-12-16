@@ -1,3 +1,16 @@
+whoami
+uname
+uname -a
+uname -snrmv
 ls
-cd /
-ls "/"
+ls -a
+ls -l
+ls -la /
+ls -- readme.txt
+cd "docs/first year"
+ls 'lab'
+cd ./lab
+ls ..
+cd ../../..
+cd /docs
+cd

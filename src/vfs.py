@@ -54,3 +54,18 @@ def decode(kind, data):
         except ValueError as error:
             raise ValueError("некорректный Base64") from error
     raise ValueError("ожидается file или dir без данных")
+
+
+def resolve(fs, cwd, raw):
+    if not raw:
+        raise ValueError("пустой путь")
+    path = Path("/") if raw.startswith("/") else cwd
+    for part in raw.split("/"):
+        fs.directory(path)
+        if part == "..":
+            path = path.parent
+        elif part not in ("", "."):
+            path = path / part
+        if path not in fs.nodes:
+            raise ValueError(f"{path}: нет такого файла или каталога")
+    return path

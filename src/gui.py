@@ -2,6 +2,13 @@ import tkinter as tk
 from tkinter.scrolledtext import ScrolledText
 
 
+from .session import run_line
+
+
+MAX_PATH = 30
+TAIL = 27
+
+
 class Terminal:
     def __init__(self, root, shell, name):
         self.root = root
@@ -33,8 +40,8 @@ class Terminal:
 
     def prefix(self):
         path = self.shell.cwd
-        if len(path) > 30:
-            path = "…" + path[-27:]
+        if len(path) > MAX_PATH:
+            path = "…" + path[-TAIL:]
         return f"{path} $ "
 
     def write(self, text, tag="output"):
@@ -46,13 +53,10 @@ class Terminal:
     def submit(self, event=None):
         line = self.entry.get()
         self.entry.delete(0, "end")
-        self.write(self.prefix() + line, "input")
-        try:
-            result = self.shell.execute(line)
-            if result:
-                self.write(result)
-            self.prompt.set(self.prefix())
-            if self.shell.closed:
-                self.root.destroy()
-        except ValueError as error:
-            self.write(str(error), "error")
+        run_line(self.shell, line, self.write)
+        self.refresh()
+
+    def refresh(self):
+        self.prompt.set(self.prefix())
+        if self.shell.closed:
+            self.root.destroy()

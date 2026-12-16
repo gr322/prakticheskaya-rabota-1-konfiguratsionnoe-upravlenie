@@ -32,6 +32,7 @@ class Shell:
         self.closed = False
         self.commands = {
             "ls": self.ls, "cd": self.cd, "exit": self.exit,
+            "rmdir": self.rmdir,
             "whoami": self.whoami, "uname": self.uname,
         }
 
@@ -98,4 +99,21 @@ class Shell:
     def exit(self, args):
         no_args("exit", args)
         self.closed = True
+        return ""
+
+    def rmdir(self, args):
+        _, paths = options(args, "")
+        if not paths:
+            raise ValueError("rmdir: требуется путь")
+        for raw in paths:
+            path = resolve(self.fs, self.cwd, raw)
+            if path == Path("/"):
+                raise ValueError("rmdir: нельзя удалить корень")
+            if raw.rstrip("/").split("/")[-1] in (".", ".."):
+                raise ValueError("rmdir: запрещено удалять . или ..")
+            if path == self.cwd or path in self.cwd.parents:
+                raise ValueError("rmdir: каталог занят")
+            if self.fs.children(path):
+                raise ValueError(f"rmdir: {path}: каталог не пуст")
+            del self.fs.nodes[path]
         return ""

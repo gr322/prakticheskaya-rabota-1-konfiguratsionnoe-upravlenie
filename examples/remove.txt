@@ -1,0 +1,10 @@
+ls /
+rmdir /tmp
+ls /
+cd "docs/first year/lab"
+ls
+rmdir -- empty
+ls
+cd /
+rmdir docs
+whoami

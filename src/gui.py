@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter.scrolledtext import ScrolledText
 
-
 from .session import run_line
 
 

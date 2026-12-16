@@ -1,0 +1,9 @@
+whoami
+uname -a
+ls -la
+cd "docs/first year/lab"
+rmdir empty /tmp
+ls
+cd
+ls
+exit
